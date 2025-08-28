@@ -7,11 +7,57 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01A229692E60485F0020808F /* NENetwork.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A229552E60485F0020808F /* NENetwork.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A2296A2E60485F0020808F /* NEURL.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A229562E60485F0020808F /* NEURL.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A2296B2E60485F0020808F /* NEURLRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A229582E60485F0020808F /* NEURLRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A2296C2E60485F0020808F /* NEURLResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A2295A2E60485F0020808F /* NEURLResponse.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A2296D2E60485F0020808F /* NEURLConnection.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A2295C2E60485F0020808F /* NEURLConnection.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A2296E2E60485F0020808F /* NEJSON.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A2295E2E60485F0020808F /* NEJSON.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A2296F2E60485F0020808F /* NENetworkSession.h in Headers */ = {isa = PBXBuildFile; fileRef = 01A229602E60485F0020808F /* NENetworkSession.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01A229702E60485F0020808F /* libressl in Resources */ = {isa = PBXBuildFile; fileRef = 01A229622E60485F0020808F /* libressl */; };
+		01A229712E60485F0020808F /* NEURL.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A229572E60485F0020808F /* NEURL.m */; };
+		01A229722E60485F0020808F /* NEURLRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A229592E60485F0020808F /* NEURLRequest.m */; };
+		01A229732E60485F0020808F /* NEURLResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A2295B2E60485F0020808F /* NEURLResponse.m */; };
+		01A229742E60485F0020808F /* NEURLConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A2295D2E60485F0020808F /* NEURLConnection.m */; };
+		01A229752E60485F0020808F /* NEJSON.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A2295F2E60485F0020808F /* NEJSON.m */; };
+		01A229762E60485F0020808F /* NENetworkSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A229612E60485F0020808F /* NENetworkSession.m */; };
+		01A229772E60485F0020808F /* libressl/lib/libcrypto.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 01A229632E60485F0020808F /* libressl/lib/libcrypto.dylib */; };
+		01A229782E60485F0020808F /* libressl/lib/libssl.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 01A229642E60485F0020808F /* libressl/lib/libssl.dylib */; };
+		01A229792E60485F0020808F /* libressl/lib/libtls.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 01A229652E60485F0020808F /* libressl/lib/libtls.dylib */; };
 		8DC2EF530486A6940098B216 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C1666FE841158C02AAC07 /* InfoPlist.strings */; };
 		8DC2EF570486A6940098B216 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7B1FEA5585E11CA2CBB /* Cocoa.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		01A2297A2E60485F0020808F /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		01A229552E60485F0020808F /* NENetwork.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NENetwork.h; sourceTree = "<group>"; };
+		01A229562E60485F0020808F /* NEURL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NEURL.h; sourceTree = "<group>"; };
+		01A229572E60485F0020808F /* NEURL.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NEURL.m; sourceTree = "<group>"; };
+		01A229582E60485F0020808F /* NEURLRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NEURLRequest.h; sourceTree = "<group>"; };
+		01A229592E60485F0020808F /* NEURLRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NEURLRequest.m; sourceTree = "<group>"; };
+		01A2295A2E60485F0020808F /* NEURLResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NEURLResponse.h; sourceTree = "<group>"; };
+		01A2295B2E60485F0020808F /* NEURLResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NEURLResponse.m; sourceTree = "<group>"; };
+		01A2295C2E60485F0020808F /* NEURLConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NEURLConnection.h; sourceTree = "<group>"; };
+		01A2295D2E60485F0020808F /* NEURLConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NEURLConnection.m; sourceTree = "<group>"; };
+		01A2295E2E60485F0020808F /* NEJSON.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NEJSON.h; sourceTree = "<group>"; };
+		01A2295F2E60485F0020808F /* NEJSON.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NEJSON.m; sourceTree = "<group>"; };
+		01A229602E60485F0020808F /* NENetworkSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NENetworkSession.h; sourceTree = "<group>"; };
+		01A229612E60485F0020808F /* NENetworkSession.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NENetworkSession.m; sourceTree = "<group>"; };
+		01A229622E60485F0020808F /* libressl */ = {isa = PBXFileReference; lastKnownFileType = folder; path = libressl; sourceTree = "<group>"; };
+		01A229632E60485F0020808F /* libressl/lib/libcrypto.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libressl/lib/libcrypto.dylib; sourceTree = "<group>"; };
+		01A229642E60485F0020808F /* libressl/lib/libssl.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libressl/lib/libssl.dylib; sourceTree = "<group>"; };
+		01A229652E60485F0020808F /* libressl/lib/libtls.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libressl/lib/libtls.dylib; sourceTree = "<group>"; };
 		0867D69BFE84028FC02AAC07 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		0867D6A5FE840307C02AAC07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		089C1667FE841158C02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -28,6 +74,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				8DC2EF570486A6940098B216 /* Cocoa.framework in Frameworks */,
+				01A229772E60485F0020808F /* libressl/lib/libcrypto.dylib in Frameworks */,
+				01A229782E60485F0020808F /* libressl/lib/libssl.dylib in Frameworks */,
+				01A229792E60485F0020808F /* libressl/lib/libtls.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -57,6 +106,9 @@
 		0867D69AFE84028FC02AAC07 /* External Frameworks and Libraries */ = {
 			isa = PBXGroup;
 			children = (
+				01A229632E60485F0020808F /* libressl/lib/libcrypto.dylib */,
+				01A229642E60485F0020808F /* libressl/lib/libssl.dylib */,
+				01A229652E60485F0020808F /* libressl/lib/libtls.dylib */,
 				1058C7B0FEA5585E11CA2CBB /* Linked Frameworks */,
 				1058C7B2FEA5585E11CA2CBB /* Other Frameworks */,
 			);
@@ -68,6 +120,7 @@
 			children = (
 				8DC2EF5A0486A6940098B216 /* Info.plist */,
 				089C1666FE841158C02AAC07 /* InfoPlist.strings */,
+				01A229622E60485F0020808F /* libressl */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -75,6 +128,19 @@
 		08FB77AEFE84172EC02AAC07 /* Classes */ = {
 			isa = PBXGroup;
 			children = (
+				01A229552E60485F0020808F /* NENetwork.h */,
+				01A229562E60485F0020808F /* NEURL.h */,
+				01A229572E60485F0020808F /* NEURL.m */,
+				01A229582E60485F0020808F /* NEURLRequest.h */,
+				01A229592E60485F0020808F /* NEURLRequest.m */,
+				01A2295A2E60485F0020808F /* NEURLResponse.h */,
+				01A2295B2E60485F0020808F /* NEURLResponse.m */,
+				01A2295C2E60485F0020808F /* NEURLConnection.h */,
+				01A2295D2E60485F0020808F /* NEURLConnection.m */,
+				01A2295E2E60485F0020808F /* NEJSON.h */,
+				01A2295F2E60485F0020808F /* NEJSON.m */,
+				01A229602E60485F0020808F /* NENetworkSession.h */,
+				01A229612E60485F0020808F /* NENetworkSession.m */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -112,6 +178,13 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				01A229692E60485F0020808F /* NENetwork.h in Headers */,
+				01A2296A2E60485F0020808F /* NEURL.h in Headers */,
+				01A2296B2E60485F0020808F /* NEURLRequest.h in Headers */,
+				01A2296C2E60485F0020808F /* NEURLResponse.h in Headers */,
+				01A2296D2E60485F0020808F /* NEURLConnection.h in Headers */,
+				01A2296E2E60485F0020808F /* NEJSON.h in Headers */,
+				01A2296F2E60485F0020808F /* NENetworkSession.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +199,7 @@
 				8DC2EF520486A6940098B216 /* Resources */,
 				8DC2EF540486A6940098B216 /* Sources */,
 				8DC2EF560486A6940098B216 /* Frameworks */,
+				01A2297A2E60485F0020808F /* CopyFiles */,
 			);
 			buildRules = (
 			);
@@ -161,6 +235,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8DC2EF530486A6940098B216 /* InfoPlist.strings in Resources */,
+				01A229702E60485F0020808F /* libressl in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -171,6 +246,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				01A229712E60485F0020808F /* NEURL.m in Sources */,
+				01A229722E60485F0020808F /* NEURLRequest.m in Sources */,
+				01A229732E60485F0020808F /* NEURLResponse.m in Sources */,
+				01A229742E60485F0020808F /* NEURLConnection.m in Sources */,
+				01A229752E60485F0020808F /* NEJSON.m in Sources */,
+				01A229762E60485F0020808F /* NENetworkSession.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -191,7 +272,7 @@
 		1DEB91AE08733DA50010E9CD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
+				ALWAYS_SEARCH_USER_PATHS = YES;
 				COPY_PHASE_STRIP = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -202,8 +283,15 @@
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = NENetwork_Prefix.pch;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/libressl/include";
 				INFOPLIST_FILE = Info.plist;
-				INSTALL_PATH = "$(HOME)/Library/Frameworks";
+				INSTALL_PATH = /Library/Frameworks;
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/libressl/lib";
+				OTHER_LDFLAGS = (
+					"-ltls",
+					"-lssl",
+					"-lcrypto",
+				);
 				PRODUCT_NAME = NENetwork;
 				WRAPPER_EXTENSION = framework;
 			};
@@ -212,7 +300,7 @@
 		1DEB91AF08733DA50010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
+				ALWAYS_SEARCH_USER_PATHS = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -220,8 +308,15 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = NENetwork_Prefix.pch;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/libressl/include";
 				INFOPLIST_FILE = Info.plist;
-				INSTALL_PATH = "$(HOME)/Library/Frameworks";
+				INSTALL_PATH = /Library/Frameworks;
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/libressl/lib";
+				OTHER_LDFLAGS = (
+					"-ltls",
+					"-lssl",
+					"-lcrypto",
+				);
 				PRODUCT_NAME = NENetwork;
 				WRAPPER_EXTENSION = framework;
 			};
@@ -233,8 +328,10 @@
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				GCC_C_LANGUAGE_STANDARD = c99;
 				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_VERSION = "";
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.3;
 				ONLY_ACTIVE_ARCH = YES;
 				PREBINDING = NO;
 				SDKROOT = macosx10.5;
@@ -246,8 +343,10 @@
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				GCC_C_LANGUAGE_STANDARD = c99;
+				GCC_VERSION = "";
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.3;
 				PREBINDING = NO;
 				SDKROOT = macosx10.5;
 			};
