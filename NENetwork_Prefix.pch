@@ -1,0 +1,7 @@
+//
+// Prefix header for all source files of the 'NENetwork' target in the 'NENetwork' project.
+//
+
+#ifdef __OBJC__
+    #import <Cocoa/Cocoa.h>
+#endif
