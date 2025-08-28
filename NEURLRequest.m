@@ -23,28 +23,14 @@
 }
 
 - (id)initWithURL:(NEURL *)URL cachePolicy:(NEURLRequestCachePolicy)cachePolicy timeoutInterval:(NSTimeInterval)timeoutInterval {
-    // Try to use parent's initializer if available
-    if ([NSURLRequest instancesRespondToSelector:@selector(initWithURL:cachePolicy:timeoutInterval:)]) {
-        if (self = [super initWithURL:URL cachePolicy:(NSURLRequestCachePolicy)cachePolicy timeoutInterval:timeoutInterval]) {
-            _URL = [URL retain];
-            _cachePolicy = cachePolicy;
-            _timeoutInterval = timeoutInterval;
-            _HTTPMethod = [@"GET" copy];
-            _HTTPHeaders = [[NSMutableDictionary alloc] init];
-            _HTTPShouldHandleCookies = YES;
-            _HTTPShouldUsePipelining = NO;
-        }
-    } else {
-        // Fallback for older systems
-        if (self = [super init]) {
-            _URL = [URL retain];
-            _cachePolicy = cachePolicy;
-            _timeoutInterval = timeoutInterval;
-            _HTTPMethod = [@"GET" copy];
-            _HTTPHeaders = [[NSMutableDictionary alloc] init];
-            _HTTPShouldHandleCookies = YES;
-            _HTTPShouldUsePipelining = NO;
-        }
+    if (self = [super init]) {
+        _URL = [URL retain];
+        _cachePolicy = cachePolicy;
+        _timeoutInterval = timeoutInterval;
+        _HTTPMethod = [@"GET" copy];
+        _HTTPHeaders = [[NSMutableDictionary alloc] init];
+        _HTTPShouldHandleCookies = YES;
+        _HTTPShouldUsePipelining = NO;
     }
     return self;
 }
@@ -58,15 +44,7 @@
 }
 
 - (NEURL *)URL {
-    if (_URL) {
-        return [[_URL retain] autorelease];
-    }
-    // Try to get from parent
-    NSURL *parentURL = [super URL];
-    if (parentURL) {
-        return [NEURL URLWithString:[parentURL absoluteString]];
-    }
-    return nil;
+    return [[_URL retain] autorelease];
 }
 
 - (NEURLRequestCachePolicy)cachePolicy {
@@ -78,14 +56,7 @@
 }
 
 - (NSString *)HTTPMethod {
-    if (_HTTPMethod) {
-        return [[_HTTPMethod copy] autorelease];
-    }
-    // Try parent
-    if ([super respondsToSelector:@selector(HTTPMethod)]) {
-        return [super HTTPMethod];
-    }
-    return @"GET";
+    return [[_HTTPMethod copy] autorelease];
 }
 
 - (NSDictionary *)allHTTPHeaderFields {
@@ -101,32 +72,15 @@
             return [_HTTPHeaders objectForKey:key];
         }
     }
-    
-    // Try parent
-    if ([super respondsToSelector:@selector(valueForHTTPHeaderField:)]) {
-        return [super valueForHTTPHeaderField:field];
-    }
-    
     return nil;
 }
 
 - (NSData *)HTTPBody {
-    if (_HTTPBody) {
-        return [[_HTTPBody retain] autorelease];
-    }
-    // Try parent
-    if ([super respondsToSelector:@selector(HTTPBody)]) {
-        return [super HTTPBody];
-    }
-    return nil;
+    return [[_HTTPBody retain] autorelease];
 }
 
 - (NSInputStream *)HTTPBodyStream {
-    // Try parent
-    if ([super respondsToSelector:@selector(HTTPBodyStream)]) {
-        return [super HTTPBodyStream];
-    }
-    return nil;
+    return nil;  // Not implemented in this version
 }
 
 - (BOOL)HTTPShouldHandleCookies {
@@ -135,6 +89,24 @@
 
 - (BOOL)HTTPShouldUsePipelining {
     return _HTTPShouldUsePipelining;
+}
+
+- (NSURLRequest *)toNSURLRequest {
+    if (_URL) {
+        NSURL *nsURL = [_URL toNSURL];
+        if (nsURL) {
+            NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:nsURL];
+            [request setHTTPMethod:_HTTPMethod];
+            [request setAllHTTPHeaderFields:_HTTPHeaders];
+            if (_HTTPBody) {
+                [request setHTTPBody:_HTTPBody];
+            }
+            [request setTimeoutInterval:_timeoutInterval];
+            [request setHTTPShouldHandleCookies:_HTTPShouldHandleCookies];
+            return request;
+        }
+    }
+    return nil;
 }
 
 - (id)copyWithZone:(NSZone *)zone {

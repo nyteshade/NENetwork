@@ -40,6 +40,13 @@
         *response = [[connection->_response retain] autorelease];
     }
     
+    if (error && !connection->_response) {
+        *error = [NSError errorWithDomain:@"NEURLConnection" 
+                                     code:-1 
+                                 userInfo:[NSDictionary dictionaryWithObject:@"Connection failed" 
+                                                                       forKey:NSLocalizedDescriptionKey]];
+    }
+    
     NSData *data = [[connection->_responseData copy] autorelease];
     [connection release];
     

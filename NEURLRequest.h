@@ -2,7 +2,7 @@
 //  NEURLRequest.h
 //  NENetwork
 //
-//  Modern URL Request handling extending NSURLRequest for legacy Mac OS X systems
+//  Modern URL Request handling for legacy Mac OS X systems
 //
 
 #import <Foundation/Foundation.h>
@@ -15,8 +15,8 @@ typedef enum {
     NEURLRequestReturnCacheDataDontLoad = 3
 } NEURLRequestCachePolicy;
 
-// NSURLRequest exists in 10.2+, so we extend it
-@interface NEURLRequest : NSURLRequest {
+// NEURLRequest is a standalone request class
+@interface NEURLRequest : NSObject {
     NEURL *_URL;
     NSString *_HTTPMethod;
     NSMutableDictionary *_HTTPHeaders;
@@ -47,6 +47,9 @@ typedef enum {
 - (NSInputStream *)HTTPBodyStream;
 - (BOOL)HTTPShouldHandleCookies;
 - (BOOL)HTTPShouldUsePipelining;
+
+// Compatibility
+- (NSURLRequest *)toNSURLRequest;
 
 @end
 

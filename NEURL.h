@@ -2,13 +2,13 @@
 //  NEURL.h
 //  NENetwork
 //
-//  Modern URL handling extending NSURL for legacy Mac OS X systems
+//  Modern URL handling for legacy Mac OS X systems
 //
 
 #import <Foundation/Foundation.h>
 
-// NSURL exists in 10.0+, so we extend it
-@interface NEURL : NSURL {
+// NEURL is a standalone URL class with modern features
+@interface NEURL : NSObject {
     NSString *_absoluteString;
     NSString *_scheme;
     NSString *_host;
@@ -53,6 +53,9 @@
 // Query string helpers
 - (NSDictionary *)queryParameters;
 - (NSString *)valueForQueryParameter:(NSString *)parameter;
+
+// Compatibility with NSURL
+- (NSURL *)toNSURL;
 
 @end
 

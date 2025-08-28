@@ -38,21 +38,45 @@
 }
 
 - (id)initWithString:(NSString *)URLString relativeToURL:(NEURL *)baseURL {
-    // Try to use parent's initializer if available
-    if ([NSURL instancesRespondToSelector:@selector(initWithString:relativeToURL:)]) {
-        if (self = [super initWithString:URLString relativeToURL:baseURL]) {
-            [self _parseURL:URLString];
+    if (self = [super init]) {
+        if (!URLString || [URLString length] == 0) {
+            [self release];
+            return nil;
         }
-    } else {
-        // Fallback for older systems
-        if (self = [super init]) {
-            if (!URLString || [URLString length] == 0) {
-                [self release];
-                return nil;
+        
+        // Handle relative URLs
+        if (baseURL && ![URLString hasPrefix:@"http://"] && ![URLString hasPrefix:@"https://"] && 
+            ![URLString hasPrefix:@"file://"] && ![URLString hasPrefix:@"ftp://"]) {
+            NSString *baseStr = [baseURL absoluteString];
+            if ([URLString hasPrefix:@"/"]) {
+                // Absolute path
+                NSString *scheme = [baseURL scheme];
+                NSString *host = [baseURL host];
+                NSNumber *port = [baseURL port];
+                NSMutableString *fullURL = [NSMutableString string];
+                if (scheme) [fullURL appendFormat:@"%@://", scheme];
+                if (host) [fullURL appendString:host];
+                if (port) [fullURL appendFormat:@":%@", port];
+                [fullURL appendString:URLString];
+                _absoluteString = [fullURL copy];
+            } else {
+                // Relative path
+                NSString *basePath = [baseURL path];
+                NSString *newPath = [[basePath stringByDeletingLastPathComponent] stringByAppendingPathComponent:URLString];
+                NSMutableString *fullURL = [NSMutableString string];
+                if ([baseURL scheme]) [fullURL appendFormat:@"%@://", [baseURL scheme]];
+                if ([baseURL host]) [fullURL appendString:[baseURL host]];
+                if ([baseURL port]) [fullURL appendFormat:@":%@", [baseURL port]];
+                [fullURL appendString:newPath];
+                if ([baseURL query]) [fullURL appendFormat:@"?%@", [baseURL query]];
+                if ([baseURL fragment]) [fullURL appendFormat:@"#%@", [baseURL fragment]];
+                _absoluteString = [fullURL copy];
             }
+        } else {
             _absoluteString = [URLString copy];
-            [self _parseURL:URLString];
         }
+        
+        [self _parseURL:_absoluteString];
     }
     return self;
 }
@@ -82,9 +106,6 @@
 }
 
 - (void)_parseURL:(NSString *)urlString {
-    if (!urlString) {
-        urlString = [super absoluteString];
-    }
     if (!urlString) return;
     
     [_absoluteString release];
@@ -162,82 +183,47 @@
     }
 }
 
-// Override parent methods to return our parsed values
+// Return parsed values
 - (NSString *)absoluteString {
-    if (_absoluteString) {
-        return [[_absoluteString copy] autorelease];
-    }
-    return [super absoluteString];
+    return [[_absoluteString copy] autorelease];
 }
 
 - (NSString *)scheme {
-    if (_scheme) {
-        return [[_scheme copy] autorelease];
-    }
-    return [super scheme];
+    return [[_scheme copy] autorelease];
 }
 
 - (NSString *)host {
-    if (_host) {
-        return [[_host copy] autorelease];
-    }
-    return [super host];
+    return [[_host copy] autorelease];
 }
 
 - (NSNumber *)port {
-    if (_port) {
-        return [[_port retain] autorelease];
-    }
-    // Try to get from parent
-    if ([super respondsToSelector:@selector(port)]) {
-        return [NSNumber numberWithInt:[[super performSelector:@selector(port)] intValue]];
-    }
-    return nil;
+    return [[_port retain] autorelease];
 }
 
 - (NSString *)path {
-    if (_path) {
-        return [[_path copy] autorelease];
-    }
-    return [super path];
+    return [[_path copy] autorelease];
 }
 
 - (NSString *)query {
-    if (_query) {
-        return [[_query copy] autorelease];
-    }
-    if ([super respondsToSelector:@selector(query)]) {
-        return [super performSelector:@selector(query)];
-    }
-    return nil;
+    return [[_query copy] autorelease];
 }
 
 - (NSString *)fragment {
-    if (_fragment) {
-        return [[_fragment copy] autorelease];
-    }
-    if ([super respondsToSelector:@selector(fragment)]) {
-        return [super performSelector:@selector(fragment)];
-    }
-    return nil;
+    return [[_fragment copy] autorelease];
 }
 
 - (NSString *)user {
-    if (_user) {
-        return [[_user copy] autorelease];
-    }
-    if ([super respondsToSelector:@selector(user)]) {
-        return [super performSelector:@selector(user)];
-    }
-    return nil;
+    return [[_user copy] autorelease];
 }
 
 - (NSString *)password {
-    if (_password) {
-        return [[_password copy] autorelease];
-    }
-    if ([super respondsToSelector:@selector(password)]) {
-        return [super performSelector:@selector(password)];
+    return [[_password copy] autorelease];
+}
+
+// Compatibility with NSURL
+- (NSURL *)toNSURL {
+    if (_absoluteString) {
+        return [NSURL URLWithString:_absoluteString];
     }
     return nil;
 }

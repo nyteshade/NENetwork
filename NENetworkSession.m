@@ -454,6 +454,20 @@ static NENetworkSession *_sharedSession = nil;
 
 // Synchronous methods
 - (NSData *)sendSynchronousRequest:(NEURLRequest *)request returningResponse:(NEURLResponse **)response error:(NSError **)error {
+    // Convert NEURLRequest to NSURLRequest if needed for compatibility
+    NSURLRequest *nsRequest = [request toNSURLRequest];
+    if (nsRequest && [NSURLConnection respondsToSelector:@selector(sendSynchronousRequest:returningResponse:error:)]) {
+        NSURLResponse *nsResponse = nil;
+        NSData *data = [NSURLConnection sendSynchronousRequest:nsRequest returningResponse:&nsResponse error:error];
+        if (nsResponse && response) {
+            *response = [[[NEHTTPURLResponse alloc] initWithURL:[request URL] 
+                                                    statusCode:200 
+                                                   HTTPVersion:@"HTTP/1.1" 
+                                                  headerFields:nil] autorelease];
+        }
+        return data;
+    }
+    // Fall back to our implementation
     return [NEURLConnection sendSynchronousRequest:request returningResponse:response error:error];
 }
 
